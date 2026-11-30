@@ -1,13 +1,7 @@
 # Krillion Unlimited
 
-An endless underwater rare-answer trivia game.
+An endless underwater rare-answer trivia game with a full-screen animated ocean, diver descent, bubbles, depth meter, retry-on-invalid-answer, rarity tiers, and local score tracking.
 
 ## Play
 
-Open `index.html` locally or use GitHub Pages.
-
-- 7 prompts per dive
-- 25-second timer
-- Invalid answers provide an immediate retry
-- Rarity tiers and local best-score tracking
-- Animated underwater depth descent
+Open `index.html` locally or enable GitHub Pages from **Settings → Pages**, selecting branch `main` and folder `/(root)`.
