@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Krillion Unlimited</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="shell">
+    <header>
+      <div>
+        <p class="eyebrow">ENDLESS MODE</p>
+        <h1>KRILLION <span>UNLIMITED</span></h1>
+      </div>
+      <button id="soundButton" class="icon-button" aria-label="Toggle sound">♪</button>
+    </header>
+
+    <section id="startScreen" class="panel start-panel">
+      <div class="orb">
+        <div class="orb-inner">K</div>
+      </div>
+      <p class="kicker">Find the answer nobody expects</p>
+      <h2>Think rare.<br />Score big.</h2>
+      <p class="intro">Name 7 answers from categories, questions, and prompts. The rarer the answer, the higher your score.</p>
+      <button id="startButton" class="primary-button">START ROUND <span>→</span></button>
+      <div class="stats-row">
+        <div><strong id="bestScore">0</strong><small>BEST SCORE</small></div>
+        <div><strong id="roundsPlayed">0</strong><small>ROUNDS</small></div>
+      </div>
+    </section>
+
+    <section id="gameScreen" class="panel game-panel hidden">
+      <div class="game-meta">
+        <div class="progress-copy"><span id="promptNumber">1</span>/7</div>
+        <div class="timer-wrap"><div id="timerBar" class="timer-bar"></div></div>
+        <div class="score-copy"><strong id="liveScore">0</strong><small>PTS</small></div>
+      </div>
+
+      <div class="prompt-card">
+        <p id="category" class="category">CATEGORY</p>
+        <h2 id="promptText">Prompt goes here</h2>
+      </div>
+
+      <form id="answerForm">
+        <label for="answerInput" class="sr-only">Your answer</label>
+        <input id="answerInput" autocomplete="off" maxlength="40" placeholder="Type your answer…" />
+        <button type="submit" class="submit-button">LOCK IN</button>
+      </form>
+
+      <div id="feedback" class="feedback hidden">
+        <div class="feedback-top">
+          <span id="tierBadge" class="tier-badge">RARE FIND</span>
+          <strong id="earnedPoints">+80</strong>
+        </div>
+        <p id="feedbackAnswer"></p>
+      </div>
+
+      <button id="nextButton" class="primary-button hidden">NEXT PROMPT <span>→</span></button>
+    </section>
+
+    <section id="resultsScreen" class="panel results-panel hidden">
+      <p class="kicker">ROUND COMPLETE</p>
+      <h2 id="resultTitle">Deep thinker!</h2>
+      <div class="result-score"><strong id="finalScore">0</strong><small>POINTS</small></div>
+      <div class="tiers" id="resultTiers"></div>
+      <button id="playAgainButton" class="primary-button">PLAY AGAIN <span>→</span></button>
+      <button id="homeButton" class="text-button">Back to menu</button>
+    </section>
+  </main>
+
+  <script src="game.js"></script>
+</body>
+</html>
