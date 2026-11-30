@@ -1,6 +1,6 @@
 # Krillion Unlimited
 
-An endless underwater rare-answer trivia game with full-screen ocean animation, a fish companion on the side, diver descent, bubbles, depth meter, answer retries, rarity tiers, and local score tracking.
+An endless underwater rare-answer trivia game with a fish companion, full-screen ocean animation, depth meter, answer retries, rarity tiers, and local score tracking.
 
 ## Play
 
