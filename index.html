@@ -1,74 +1,79 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Krillion Unlimited</title>
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <main class="shell">
-    <header>
-      <div>
-        <p class="eyebrow">ENDLESS MODE</p>
-        <h1>KRILLION <span>UNLIMITED</span></h1>
-      </div>
-      <button id="soundButton" class="icon-button" aria-label="Toggle sound">♪</button>
+  <main class="app">
+    <header class="topbar">
+      <div class="logo"><span>K</span> KRILLION <b>UNLIMITED</b></div>
+      <button id="soundButton" class="sound" aria-label="Toggle sound">♪</button>
     </header>
 
-    <section id="startScreen" class="panel start-panel">
-      <div class="orb">
-        <div class="orb-inner">K</div>
-      </div>
-      <p class="kicker">Find the answer nobody expects</p>
-      <h2>Think rare.<br />Score big.</h2>
-      <p class="intro">Name 7 answers from categories, questions, and prompts. The rarer the answer, the higher your score.</p>
-      <button id="startButton" class="primary-button">START ROUND <span>→</span></button>
-      <div class="stats-row">
-        <div><strong id="bestScore">0</strong><small>BEST SCORE</small></div>
-        <div><strong id="roundsPlayed">0</strong><small>ROUNDS</small></div>
+    <section id="startScreen" class="screen start-screen">
+      <div class="diver-badge"><div class="diver">◉</div></div>
+      <p class="eyebrow">ENDLESS DEEP-DIVE MODE</p>
+      <h1>Go deeper.<br><em>Think rarer.</em></h1>
+      <p>Submit seven answers. Miss one and keep searching—your dive continues until the clock runs out.</p>
+      <button id="startButton" class="primary">Start dive <span>→</span></button>
+      <div class="stats">
+        <div><strong id="bestScore">0</strong><small>Best depth</small></div>
+        <div><strong id="roundsPlayed">0</strong><small>Dives</small></div>
       </div>
     </section>
 
-    <section id="gameScreen" class="panel game-panel hidden">
-      <div class="game-meta">
-        <div class="progress-copy"><span id="promptNumber">1</span>/7</div>
-        <div class="timer-wrap"><div id="timerBar" class="timer-bar"></div></div>
-        <div class="score-copy"><strong id="liveScore">0</strong><small>PTS</small></div>
-      </div>
-
-      <div class="prompt-card">
-        <p id="category" class="category">CATEGORY</p>
-        <h2 id="promptText">Prompt goes here</h2>
-      </div>
-
-      <form id="answerForm">
-        <label for="answerInput" class="sr-only">Your answer</label>
-        <input id="answerInput" autocomplete="off" maxlength="40" placeholder="Type your answer…" />
-        <button type="submit" class="submit-button">LOCK IN</button>
-      </form>
-
-      <div id="feedback" class="feedback hidden">
-        <div class="feedback-top">
-          <span id="tierBadge" class="tier-badge">RARE FIND</span>
-          <strong id="earnedPoints">+80</strong>
+    <section id="gameScreen" class="screen game-screen hidden">
+      <div class="dive-zone">
+        <div class="surface"></div>
+        <div id="depthMeter" class="depth-meter">
+          <span>SURFACE</span>
+          <div class="depth-line"><i id="depthMarker"></i></div>
+          <strong id="depthLabel">0m</strong>
         </div>
-        <p id="feedbackAnswer"></p>
+        <div id="bubbles" class="bubbles" aria-hidden="true"></div>
+        <div id="diver" class="diver-figure" aria-hidden="true"><b>◆</b></div>
       </div>
 
-      <button id="nextButton" class="primary-button hidden">NEXT PROMPT <span>→</span></button>
+      <div class="game-card">
+        <div class="progress-row">
+          <span id="promptNumber">1 / 7</span>
+          <div class="timer"><i id="timerBar"></i></div>
+          <strong><span id="liveScore">0</span> pts</strong>
+        </div>
+
+        <div class="prompt">
+          <small id="category">CATEGORY</small>
+          <h2 id="promptText">Prompt</h2>
+        </div>
+
+        <form id="answerForm">
+          <input id="answerInput" autocomplete="off" maxlength="50" placeholder="Type an answer...">
+          <button id="submitButton" type="submit">Dive</button>
+        </form>
+
+        <div id="feedback" class="feedback hidden">
+          <span id="tierBadge">RARE FIND</span>
+          <strong id="earnedPoints">+80</strong>
+          <p id="feedbackAnswer"></p>
+        </div>
+
+        <button id="retryButton" class="retry hidden">Try another answer</button>
+        <button id="nextButton" class="primary next hidden">Next prompt <span>→</span></button>
+      </div>
     </section>
 
-    <section id="resultsScreen" class="panel results-panel hidden">
-      <p class="kicker">ROUND COMPLETE</p>
-      <h2 id="resultTitle">Deep thinker!</h2>
-      <div class="result-score"><strong id="finalScore">0</strong><small>POINTS</small></div>
-      <div class="tiers" id="resultTiers"></div>
-      <button id="playAgainButton" class="primary-button">PLAY AGAIN <span>→</span></button>
-      <button id="homeButton" class="text-button">Back to menu</button>
+    <section id="resultsScreen" class="screen results-screen hidden">
+      <p class="eyebrow">DIVE COMPLETE</p>
+      <h1 id="resultTitle">Rare instinct!</h1>
+      <div class="final-score"><strong id="finalScore">0</strong><small>meters</small></div>
+      <div id="resultTiers" class="tiers"></div>
+      <button id="playAgainButton" class="primary">Dive again <span>→</span></button>
+      <button id="homeButton" class="text-button">Back to surface</button>
     </section>
   </main>
-
   <script src="game.js"></script>
 </body>
 </html>
