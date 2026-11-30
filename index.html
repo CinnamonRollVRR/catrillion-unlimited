@@ -12,7 +12,7 @@
     <div class="ocean-life fish fish-one">◀</div><div class="ocean-life fish fish-two">◀</div><div class="ocean-life jellyfish">♧</div>
     <div class="seaweed seaweed-left"></div><div class="seaweed seaweed-right"></div>
     <div class="seabed"><span>✦</span><span>✧</span><span>✦</span></div>
-    <div id="diver" class="diver-figure"><span class="diver-mask"></span><span class="diver-tank"></span></div>
+    <div id="diver" class="diver-fish" role="img" aria-label="Your fish diving down"><span class="fish-eye"></span><span class="fish-fin"></span><span class="fish-tail"></span></div>
     <div id="bubbles" class="bubbles"></div>
     <div class="depth-hud"><span>DEPTH</span><strong id="depthLabel">0 m</strong><i><b id="depthMarker"></b></i></div>
   </div>
@@ -26,12 +26,19 @@
     </section>
     <section id="gameScreen" class="screen game-screen hidden">
       <div class="dive-heading"><span>UNDERWATER DIVE</span><span id="promptNumber">1 / 7</span></div>
-      <div class="game-card">
-        <div class="progress-row"><span class="timer-label">TIME</span><div class="timer"><i id="timerBar"></i></div><strong><span id="liveScore">0</span> pts</strong></div>
-        <div class="prompt"><small id="category">CATEGORY</small><h2 id="promptText">Prompt</h2></div>
-        <form id="answerForm"><input id="answerInput" autocomplete="off" maxlength="50" placeholder="Type an answer..." aria-label="Your answer"><button id="submitButton" type="submit">Dive</button></form>
-        <div id="feedback" class="feedback hidden"><span id="tierBadge">RARE FIND</span><strong id="earnedPoints">+80</strong><p id="feedbackAnswer"></p></div>
-        <button id="retryButton" class="retry hidden">Try another answer</button><button id="nextButton" class="primary next hidden">Next prompt <span>→</span></button>
+      <div class="game-layout">
+        <aside class="dive-companion" aria-label="Diving fish and depth">
+          <div class="companion-label">YOUR DIVE</div>
+          <div class="companion-water"><div class="companion-rays"></div><div id="sideFish" class="side-fish" role="img" aria-label="Fish diving down"><i class="side-eye"></i><i class="side-fin"></i><i class="side-tail"></i></div><div class="side-bubbles"></div><div class="side-seabed"></div></div>
+          <div class="companion-depth"><span id="sideDepth">0 m</span><i><b id="sideDepthMarker"></b></i></div>
+        </aside>
+        <div class="game-card">
+          <div class="progress-row"><span class="timer-label">TIME</span><div class="timer"><i id="timerBar"></i></div><strong><span id="liveScore">0</span> pts</strong></div>
+          <div class="prompt"><small id="category">CATEGORY</small><h2 id="promptText">Prompt</h2></div>
+          <form id="answerForm"><input id="answerInput" autocomplete="off" maxlength="50" placeholder="Type an answer..." aria-label="Your answer"><button id="submitButton" type="submit">Dive</button></form>
+          <div id="feedback" class="feedback hidden"><span id="tierBadge">RARE FIND</span><strong id="earnedPoints">+80</strong><p id="feedbackAnswer"></p></div>
+          <button id="retryButton" class="retry hidden">Try another answer</button><button id="nextButton" class="primary next hidden">Next prompt <span>→</span></button>
+        </div>
       </div>
     </section>
     <section id="resultsScreen" class="screen results-screen hidden"><p class="eyebrow">DIVE COMPLETE</p><h1 id="resultTitle">Rare instinct!</h1><div class="final-score"><strong id="finalScore">0</strong><small>points</small></div><div id="resultTiers" class="tiers"></div><button id="playAgainButton" class="primary">Dive again <span>→</span></button><button id="homeButton" class="text-button">Back to surface</button></section>
