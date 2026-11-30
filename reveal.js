@@ -7,7 +7,7 @@
   window.submitAnswer = function (timedOut = false) {
     originalSubmit(timedOut);
 
-    // Invalid/empty guesses leave the input enabled so the player can retry.
+    // Invalid guesses keep the input active for another attempt.
     if (!$('answerInput').disabled) return;
 
     const number = Number(($('promptNumber').textContent.match(/\d+/) || [1])[0]);
@@ -24,14 +24,19 @@
     const feedback = $('feedbackAnswer').textContent;
     const answerText = timedOut ? 'Time ran out—no answer this time.' : feedback.replace(/^Accepted:\s*/i, '');
 
-    // Let the fish reach its new depth before revealing the scoring pick.
     window.setTimeout(() => {
       $('diveWaiting').classList.add('hidden');
       $('revealTier').textContent = tier;
       $('revealPoints').textContent = points;
       $('revealAnswer').textContent = answerText;
       $('pickResult').classList.remove('hidden');
-      $('revealContinue').onclick = originalNext;
     }, 1550);
   };
+
+  // Restore the answer card before advancing so the next prompt is visible.
+  $('revealContinue').addEventListener('click', () => {
+    $('answerReveal').classList.add('hidden');
+    $('answerCard').classList.remove('hidden');
+    originalNext();
+  });
 })();
