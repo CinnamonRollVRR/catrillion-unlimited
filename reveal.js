@@ -56,7 +56,6 @@
     const typed = clean(input);
     const exact = prompt.answers.find(answer => clean(answer) === typed);
     if (exact) return exact;
-    // Accept natural phrasing such as “ostrich egg” for the answer “Ostrich”.
     if (/lays? eggs?/i.test(prompt.text)) {
       const stripped = typed.replace(/\b(egg|eggs)\b/g, '').trim();
       const eggMatch = prompt.answers.find(answer => clean(answer) === stripped);
@@ -67,7 +66,6 @@
   function applyFixedRarity(prompt, answer) {
     const index = prompt.answers.findIndex(item => clean(item) === clean(answer));
     if (index < 0 || !Array.isArray(roundTiers) || !roundTiers.length) return null;
-    // Answer arrays are ordered from familiar to less common, so each answer always keeps its tier.
     const tierIndex = Math.min(3, Math.floor(index * 4 / prompt.answers.length));
     const selected = rarity[tierIndex];
     const previousPoints = Number($('earnedPoints').textContent.replace(/[^\d-]/g, '')) || 0;
@@ -137,7 +135,6 @@
         }
       } else {
         originalSubmit(false);
-        // Re-enable submit after a rejected guess; retrying stays on this prompt.
         $('submitButton').disabled = false;
       }
       processingAnswer = false;
@@ -149,7 +146,9 @@
     showingReveal = true;
     const number = Number(($('promptNumber').textContent.match(/\d+/) || [1])[0]);
     const progress = Math.min(1, number / 7);
-    setFishDepth(progress); // Every resolved answer, including a timeout, advances the fish.
+    setFishDepth(progress);
+    // Cat remains visible between prompts; cat-theme.js hides it at dive end.
+    if (typeof window.showDiveCat === 'function') window.showDiveCat();
     $('answerCard').classList.add('is-diving');
     $('answerReveal').classList.remove('hidden');
     $('diveWaiting').classList.remove('hidden');
