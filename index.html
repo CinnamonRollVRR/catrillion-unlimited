@@ -4,9 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Krillion Unlimited</title>
-  <link rel="stylesheet" href="styles.css?v=arcade1">
-  <link rel="stylesheet" href="reveal.css?v=arcade1">
-  <link rel="stylesheet" href="arcade.css?v=arcade1">
+  <link rel="stylesheet" href="styles.css?v=krillpixel2">
+  <link rel="stylesheet" href="reveal.css?v=krillpixel2">
+  <link rel="stylesheet" href="arcade.css?v=krillpixel2">
 </head>
 <body>
   <div id="oceanScene" class="ocean-scene" aria-hidden="true">
@@ -14,15 +14,17 @@
     <div class="ocean-life fish fish-one">◀</div><div class="ocean-life fish fish-two">◀</div><div class="ocean-life jellyfish">♧</div>
     <div class="seaweed seaweed-left"></div><div class="seaweed seaweed-right"></div>
     <div class="seabed"><span>✦</span><span>✧</span><span>✦</span></div>
-    <div id="diver" class="diver-fish" role="img" aria-label="Your fish diving down"><span class="fish-eye"></span><span class="fish-fin"></span><span class="fish-tail"></span></div>
+    <div id="diver" class="diver-fish" role="img" aria-label="Your pixel fish diving down"><span class="fish-eye"></span><span class="fish-fin"></span><span class="fish-tail"></span></div>
     <div id="bubbles" class="bubbles" aria-hidden="true"></div>
     <div class="depth-hud"><span>DEPTH</span><strong id="depthLabel">0 m</strong><i><b id="depthMarker"></b></i></div>
   </div>
   <main class="app">
     <header class="topbar"><div class="logo"><span>K</span> KRILLION <b>UNLIMITED</b></div><button id="soundButton" class="sound" aria-label="Toggle sound">♪</button></header>
     <section id="startScreen" class="screen start-screen">
-      <div class="diver-badge"><div class="badge-mask">◉</div></div><p class="eyebrow">ENDLESS DEEP-DIVE MODE</p><h1>Go deeper.<br><em>Think rarer.</em></h1>
-      <p>Submit seven answers. Miss one and keep searching—your dive continues until the clock runs out.</p>
+      <div class="diver-badge"><div class="badge-mask">◉</div></div>
+      <div class="pixel-boat" aria-hidden="true"><div class="boat-sail"></div><div class="boat-flag"></div><div class="boat-hull"></div><div class="boat-water"></div><span>YOUR BOAT</span></div>
+      <p class="eyebrow">ENDLESS DEEP-DIVE MODE</p><h1>Go deeper.<br><em>Think rarer.</em></h1>
+      <p>Set sail from the surface. Submit seven answers and follow your fish into the deep.</p>
       <button id="startButton" class="primary">Start dive <span>→</span></button>
       <div class="stats"><div><strong id="bestScore">0</strong><small>Best score</small></div><div><strong id="roundsPlayed">0</strong><small>Dives</small></div></div>
     </section>
@@ -31,25 +33,25 @@
       <div class="game-layout">
         <aside class="dive-companion" aria-label="Diving fish and depth">
           <div class="companion-label">YOUR DIVE</div>
-          <div class="companion-water"><div class="companion-rays"></div><div id="sideFish" class="side-fish" role="img" aria-label="Fish diving down"><i class="side-eye"></i><i class="side-fin"></i><i class="side-tail"></i></div><div class="side-bubbles"></div><div class="side-seabed"></div></div>
+          <div class="companion-water"><div class="companion-rays"></div><div id="sideFish" class="side-fish" role="img" aria-label="Pixel fish diving down"><i class="side-eye"></i><i class="side-fin"></i><i class="side-tail"></i></div><div class="side-bubbles"></div><div class="side-seabed"></div></div>
           <div class="companion-depth"><span id="sideDepth">0 m</span><i><b id="sideDepthMarker"></b></i></div>
         </aside>
         <div id="answerCard" class="game-card">
           <div class="progress-row"><span class="timer-label">TIME</span><div class="timer"><i id="timerBar"></i></div><strong><span id="liveScore">0</span> pts</strong></div>
           <div class="prompt"><small id="category">CATEGORY</small><h2 id="promptText">Prompt</h2></div>
           <form id="answerForm"><input id="answerInput" autocomplete="off" maxlength="50" placeholder="Type an answer..." aria-label="Your answer"><button id="submitButton" type="submit">Dive</button></form>
-          <div id="feedback" class="feedback hidden"><span id="tierBadge">RARE FIND</span><strong id="earnedPoints">+80</strong><p id="feedbackAnswer"></p></div>
+          <div id="feedback" class="feedback hidden"><span id="tierBadge">SEA SURFACE FIND</span><strong id="earnedPoints">+20</strong><p id="feedbackAnswer"></p></div>
           <button id="retryButton" class="retry hidden">Try another answer</button><button id="nextButton" class="primary next hidden">Next prompt <span>→</span></button>
         </div>
         <section id="answerReveal" class="answer-reveal hidden" aria-live="polite">
           <div id="diveWaiting" class="dive-waiting"><span class="waiting-bubble">○</span><strong>Your fish is diving...</strong></div>
-          <div id="pickResult" class="pick-result hidden"><p class="reveal-eyebrow">YOUR PICK</p><h2 id="revealTier">SMART PICK</h2><div id="revealPoints" class="reveal-points">+55</div><p id="revealAnswer" class="reveal-answer"></p><button id="revealContinue" class="primary">Continue dive <span>→</span></button></div>
+          <div id="pickResult" class="pick-result hidden"><p class="reveal-eyebrow">YOUR PICK</p><h2 id="revealTier">RARE FIND</h2><div id="revealPoints" class="reveal-points">+45</div><p id="revealAnswer" class="reveal-answer"></p><button id="revealContinue" class="primary">Continue dive <span>→</span></button></div>
         </section>
       </div>
     </section>
     <section id="resultsScreen" class="screen results-screen hidden"><p class="eyebrow">DIVE COMPLETE</p><h1 id="resultTitle">Rare instinct!</h1><div class="final-score"><strong id="finalScore">0</strong><small>points</small></div><div id="resultTiers" class="tiers"></div><button id="playAgainButton" class="primary">Dive again <span>→</span></button><button id="homeButton" class="text-button">Back to surface</button></section>
   </main>
-  <script src="game.js?v=arcade1"></script>
-  <script src="reveal.js?v=arcade1"></script>
+  <script src="game.js?v=krillpixel2"></script>
+  <script src="reveal.js?v=krillpixel2"></script>
 </body>
 </html>
