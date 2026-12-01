@@ -83,13 +83,7 @@
     if ($('sideDepth')) $('sideDepth').textContent = `${meters} m`;
     if ($('depthMarker')) $('depthMarker').style.top = `${progress * 100}%`;
     if ($('sideDepthMarker')) $('sideDepthMarker').style.top = `${progress * 100}%`;
-    if ($('sideFish')) $('sideFish').style.top = `${8 + progress * 76}%`;
-    if ($('diver')) $('diver').style.top = `${12 + progress * 68}%`;
-  }
-  function installPixelFish(id) {
-    const fish = $(id);
-    if (!fish) return;
-    fish.innerHTML = '<svg class="pixel-fish-svg" viewBox="0 0 16 10" aria-hidden="true"><g fill="#a9b69e"><path d="M4 2h7v1h2v1h2v2h-2v1h-2v1H4V7H2V6H1V4h1V3h2z"/><path fill="#778d7b" d="M5 7h6v1H5zM3 3h2v1H3z"/><path fill="#526b67" d="M0 3h2v4H0zM2 2h2v1H2zM2 7h2v1H2z"/><path fill="#d5d0ae" d="M11 3h1v1h-1z"/><path fill="#233c45" d="M12 3h1v1h-1z"/><path fill="#405d60" d="M7 1h3v1H7zM7 8h3v1H7z"/></g></svg>';
+    // The left companion stays in place. Only the center cat dives after a guess.
   }
   function showCelebration(tier) {
     const pick = $('pickResult');
@@ -147,17 +141,30 @@
     const number = Number(($('promptNumber').textContent.match(/\d+/) || [1])[0]);
     const progress = Math.min(1, number / 7);
     setFishDepth(progress);
-    // Cat remains visible between prompts; cat-theme.js hides it at dive end.
-    if (typeof window.showDiveCat === 'function') window.showDiveCat();
     $('answerCard').classList.add('is-diving');
     $('answerReveal').classList.remove('hidden');
     $('diveWaiting').classList.remove('hidden');
     $('pickResult').classList.add('hidden');
+    const app = document.querySelector('.app');
+    const diver = $('diver');
     const tier = $('tierBadge').textContent;
     const points = $('earnedPoints').textContent;
     const feedback = $('feedbackAnswer').textContent;
     const answerText = timedOut ? 'Time ran out—no answer this time.' : feedback.replace(/^Accepted:\s*/i, '');
+
     clearTimeout(revealTimer);
+    if (app) {
+      app.style.transition = 'opacity 700ms ease';
+      app.style.opacity = '0';
+      app.style.pointerEvents = 'none';
+    }
+    if (diver) {
+      // Animate the cat in the middle of the ocean scene, not the sidebar companion.
+      diver.style.transition = 'top 1.7s cubic-bezier(.45,0,.7,1), transform 1.7s ease';
+      diver.style.transform = 'translateX(-50%) scale(.78)';
+      void diver.offsetHeight;
+      requestAnimationFrame(() => { diver.style.top = `${12 + progress * 68}%`; });
+    }
     revealTimer = window.setTimeout(() => {
       $('diveWaiting').classList.add('hidden');
       $('revealTier').textContent = tier;
@@ -165,11 +172,19 @@
       $('revealAnswer').textContent = answerText;
       $('pickResult').classList.remove('hidden');
       showCelebration(tier);
+      if (diver) {
+        diver.style.transform = 'translateX(-50%) scale(1)';
+        diver.style.transition = '';
+      }
+      if (app) {
+        app.style.opacity = '1';
+        app.style.pointerEvents = '';
+        window.setTimeout(() => { app.style.transition = ''; }, 750);
+      }
+      $('answerCard').classList.remove('is-diving');
     }, 1750);
   }
 
-  installPixelFish('diver');
-  installPixelFish('sideFish');
   $('retryButton').addEventListener('click', () => {
     $('answerInput').disabled = false;
     $('submitButton').disabled = false;
