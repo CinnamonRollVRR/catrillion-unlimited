@@ -43,7 +43,7 @@
     const controller = new AbortController();
     const timeout = window.setTimeout(() => controller.abort(), 2500);
     try {
-      const response = await fetch('/api/answers', {
+      const response = await fetch('/catrillion-unlimited/api/answers', {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ category: prompt.category, question: prompt.text, knownAnswers: prompt.answers.slice(0, 40) }), signal: controller.signal
       });
@@ -75,15 +75,6 @@
     $('tierBadge').textContent = selected.name;
     $('earnedPoints').textContent = `+${selected.points}`;
     return selected;
-  }
-  function setFishDepth(progress) {
-    document.documentElement.style.setProperty('--depth-progress', progress);
-    const meters = Math.round(progress * 2400);
-    if ($('depthLabel')) $('depthLabel').textContent = `${meters} m`;
-    if ($('sideDepth')) $('sideDepth').textContent = `${meters} m`;
-    if ($('depthMarker')) $('depthMarker').style.top = `${progress * 100}%`;
-    if ($('sideDepthMarker')) $('sideDepthMarker').style.top = `${progress * 100}%`;
-    // The left companion stays in place. Only the center cat dives after a guess.
   }
   function showCelebration(tier) {
     const pick = $('pickResult');
@@ -140,31 +131,17 @@
     showingReveal = true;
     const number = Number(($('promptNumber').textContent.match(/\d+/) || [1])[0]);
     const progress = Math.min(1, number / 7);
-    setFishDepth(progress);
+    document.documentElement.style.setProperty('--depth-progress', progress);
     $('answerCard').classList.add('is-diving');
     $('answerReveal').classList.remove('hidden');
     $('diveWaiting').classList.remove('hidden');
     $('pickResult').classList.add('hidden');
-    const app = document.querySelector('.app');
-    const diver = $('diver');
+
     const tier = $('tierBadge').textContent;
     const points = $('earnedPoints').textContent;
     const feedback = $('feedbackAnswer').textContent;
     const answerText = timedOut ? 'Time ran out—no answer this time.' : feedback.replace(/^Accepted:\s*/i, '');
-
     clearTimeout(revealTimer);
-    if (app) {
-      app.style.transition = 'opacity 700ms ease';
-      app.style.opacity = '0';
-      app.style.pointerEvents = 'none';
-    }
-    if (diver) {
-      // Animate the cat in the middle of the ocean scene, not the sidebar companion.
-      diver.style.transition = 'top 1.7s cubic-bezier(.45,0,.7,1), transform 1.7s ease';
-      diver.style.transform = 'translateX(-50%) scale(.78)';
-      void diver.offsetHeight;
-      requestAnimationFrame(() => { diver.style.top = `${12 + progress * 68}%`; });
-    }
     revealTimer = window.setTimeout(() => {
       $('diveWaiting').classList.add('hidden');
       $('revealTier').textContent = tier;
@@ -172,36 +149,34 @@
       $('revealAnswer').textContent = answerText;
       $('pickResult').classList.remove('hidden');
       showCelebration(tier);
-      if (diver) {
-        diver.style.transform = 'translateX(-50%) scale(1)';
-        diver.style.transition = '';
-      }
-      if (app) {
-        app.style.opacity = '1';
-        app.style.pointerEvents = '';
-        window.setTimeout(() => { app.style.transition = ''; }, 750);
-      }
-      $('answerCard').classList.remove('is-diving');
     }, 1750);
   }
 
-  $('retryButton').addEventListener('click', () => {
-    $('answerInput').disabled = false;
-    $('submitButton').disabled = false;
-    $('answerInput').focus();
-  });
   window.submitAnswer = showAfterAnswer;
+  form.addEventListener('submit', event => {
+    event.preventEvent;
+  }, true);
+
+  // The real submit listener remains in reveal.js and uses the game logic safely.
   form.addEventListener('submit', event => {
     event.preventDefault();
     event.stopImmediatePropagation();
     showAfterAnswer(false);
   }, true);
+
   $('revealContinue').addEventListener('click', () => {
     if (!showingReveal) return;
     clearTimeout(revealTimer);
     $('answerReveal').classList.add('hidden');
     $('answerCard').classList.remove('is-diving');
     showingReveal = false;
+
+    const input = $('answerInput');
+    const submit = $('submitButton');
+    input.disabled = false;
+    submit.disabled = false;
+    input.value = '';
+
     originalNext();
   });
 })();
