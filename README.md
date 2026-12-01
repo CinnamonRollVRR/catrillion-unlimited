@@ -1,12 +1,10 @@
-# Krillion Unlimited
+# Catrillion
 
-An endless underwater rare-answer trivia game with a fish companion, animated ocean, answer retries, rarity tiers, and local score tracking.
+A pixel-art underwater trivia dive with a little cat companion, cat questions, rarity picks, autocorrect, and local score tracking.
 
-## AI answer generation and autocorrect
+## AI answers
 
-The game can ask the server-side `/api/answers` function for additional answer candidates. It also autocorrects a clear, close typo to a unique accepted answer. AI keys are kept on the server, never in the browser.
-
-GitHub Pages is static hosting and cannot run this API function. To enable AI answers, deploy the repository to Vercel and add `OPENAI_API_KEY` under the Vercel project's **Settings → Environment Variables**. The built-in answer bank and typo autocorrect continue to work without the AI service.
+Optional AI-generated answer candidates use the server endpoint in `api/answers.js`. GitHub Pages is static hosting, so enable the endpoint by deploying to Vercel and setting `OPENAI_API_KEY` as a server environment variable. The built-in answer bank works without the AI endpoint.
 
 ## Play
 
